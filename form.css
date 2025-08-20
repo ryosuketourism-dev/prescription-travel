@@ -1,0 +1,160 @@
+/* ===== 診断フォームページ（form.html）専用のCSS ===== */
+
+body {
+  font-family: "Arial", sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: #f3f9fd;
+  color: #333;
+}
+
+.hero {
+  padding: 60px 20px;
+  background-color: #e0f4ff;
+}
+
+.hero h1 {
+  font-size: 2em;
+  margin-bottom: 10px;
+}
+
+.hero p {
+  font-size: 1em;
+  margin-bottom: 40px;
+}
+
+#start-button {
+  padding: 12px 30px;
+  font-size: 1em;
+  background-color: #00c0a9;
+  color: white;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+#form-section {
+  padding: 40px;
+  background-color: white;
+  text-align: center;
+}
+
+.hidden {
+  display: none;
+}
+
+form {
+  margin-bottom: 30px;
+}
+
+form label {
+  display: block;
+  margin: 10px 0 5px;
+}
+
+form input,
+form select {
+  padding: 8px;
+  width: 200px;
+  margin-bottom: 10px;
+}
+
+.form-hero {
+  max-width: 600px;
+  margin: 60px auto;
+  padding: 30px;
+  background-color: #f0f8ff;
+  border-radius: 12px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+}
+
+.form-hero h1 {
+  font-size: 28px;
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+.form-hero p {
+  font-size: 16px;
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+#travel-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+#travel-form label {
+  font-weight: bold;
+}
+
+#travel-form input,
+#travel-form select {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+#travel-form button {
+  padding: 12px;
+  background-color: #00b8d4;
+  color: white;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+#travel-form button:hover {
+  background-color: #0097a7;
+}
+
+.step {
+  display: none;
+  transition: all 0.3s ease;
+}
+
+.step.active {
+  display: block;
+}
+
+.step {
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  display: none; /* アニメーション付きならdisplay不要かも */
+}
+
+.step.active {
+  opacity: 1;
+  display: block;
+}
+
+/* ===== ダークモード対応 ===== */
+@media (prefers-color-scheme: dark) {
+  body {
+    background-color: #121212;
+    color: #f3f3f3;
+  }
+
+  .form-hero {
+    background-color: #1e1e1e;
+    box-shadow: 0 8px 16px rgba(255, 255, 255, 0.05);
+  }
+
+  #travel-form input,
+  #travel-form select {
+    background-color: #2a2a2a;
+    color: #f3f3f3;
+    border: 1px solid #555;
+  }
+
+  #travel-form button {
+    background-color: #2196f3;
+  }
+
+  #travel-form button:hover {
+    background-color: #1976d2;
+  }
+}

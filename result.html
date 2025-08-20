@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>診断結果</title>
+  <link rel="stylesheet" href="result.css" />
+</head>
+<body>
+  <main class="result-container">
+    <h1>あなたへの旅行処方箋</h1>
+
+    <!-- 🕒 時間表示オンオフ切り替え -->
+    <label style="display: block; margin: 10px 0;">
+      <input type="checkbox" id="toggle-time" checked>
+      🕒 時間を表示する
+    </label>
+
+    <div id="result-box" class="result-box">
+      診断結果を読み込み中...
+    </div>
+
+    <!-- 📸 スクショボタン -->
+    <button id="screenshot-btn" class="back-btn">📸 プランを画像で保存</button>
+    <a href="index.html" class="back-btn">トップに戻る</a>
+  </main>
+
+  <!-- Google Maps API -->
+  <script
+    src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCnbylcpU9EjwKhnUBbZUzN_EmLsvLPqHQ&libraries=places"
+    async
+    defer
+  ></script>
+
+  <!-- 📸 html2canvasライブラリ -->
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+
+  <!-- 🧲 SortableJS -->
+  <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.js"></script>
+
+  <!-- メインJS -->
+  <script src="result.js"></script>
+</body>
+</html>

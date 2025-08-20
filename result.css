@@ -1,0 +1,184 @@
+body {
+  font-family: sans-serif;
+  background-color: #f4f9fb;
+  margin: 0;
+  padding: 2rem 0;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+.result-container {
+  text-align: left;
+  background-color: #fff;
+  padding: 2rem 3rem;
+  border-radius: 10px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 600px;
+}
+
+.result-box {
+  font-size: 1rem;
+  margin-top: 1.5rem;
+}
+
+.back-btn {
+  display: inline-block;
+  margin-top: 2rem;
+  padding: 0.5rem 1rem;
+  background-color: #00c2cb;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 5px;
+  margin-right: 1rem;
+}
+
+.spot-card {
+  margin: 2rem 0;
+  border-left: 4px solid #00c2cb;
+  padding-left: 1rem;
+}
+
+.spot-card.hotel {
+  border-left-color: #FFD700;
+}
+
+.spot-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.spot-time {
+  font-size: 1.1rem;
+  margin-bottom: 0.2rem;
+}
+
+.spot-name {
+  font-size: 1.1rem;
+  text-align: center;
+  align-self: center;
+  color: #000;
+}
+
+.spot-image {
+  width: 100%;
+  max-width: 100%;
+  border-radius: 8px;
+  margin: 0.5rem 0;
+}
+
+.spot-info {
+  line-height: 1.6;
+}
+
+.move-card {
+  margin: 2rem 0;
+  text-align: center;
+  color: #007b84;
+  font-weight: bold;
+  position: relative;
+}
+
+.move-card::before,
+.move-card::after {
+  content: "";
+  display: block;
+  height: 1px;
+  background-color: #ccc;
+  margin: 1rem 0;
+}
+
+.move-inline {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.move-text {
+  font-weight: bold;
+  font-size: 1rem;
+}
+
+.map-btn {
+  background-color: #00c2cb;
+  color: white;
+  padding: 0.3rem 0.6rem;
+  border-radius: 5px;
+  text-decoration: none;
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+.map-btn:hover {
+  background-color: #009aa3;
+}
+
+.total-budget {
+  margin-top: 2rem;
+  text-align: center;
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #FFD700;
+  border-top: 1px solid #FFD700;
+  padding-top: 1rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  body {
+    background-color: #121212;
+    color: #f0f0f0;
+  }
+
+  .result-container {
+    background-color: #1e1e1e;
+    box-shadow: 0 5px 20px rgba(255, 255, 255, 0.05);
+  }
+
+  .back-btn {
+    background-color: #00c2cb;
+    color: #fff;
+  }
+
+  .move-card {
+    color: #80e1e7;
+  }
+
+  .move-card::before,
+  .move-card::after {
+    background-color: #333;
+  }
+
+  a {
+    color: #4dd0e1;
+  }
+
+  .spot-name {
+    color: #fff;
+  }
+
+  .total-budget {
+    color: #FFD700;
+    border-top: 1px solid #FFD700;
+  }
+
+  .map-btn {
+    background-color: #00c2cb;
+    color: white;
+  }
+
+  .map-btn:hover {
+    background-color: #009aa3;
+  }
+
+  .sortable-ghost {
+  opacity: 0.4;
+  }  
+}

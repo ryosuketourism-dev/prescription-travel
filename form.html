@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>旅の診断フォーム</title>
+  <link rel="stylesheet" href="form.css" />
+</head>
+<body>
+  <section class="form-hero">
+    <h1>あなたの旅タイプ診断</h1>
+    <p>簡単な質問に答えるだけで、あなたに最適な旅行プランを提案します</p>
+
+    <form id="travel-form">
+      <!-- ステップ1 -->
+      <div class="step active">
+        <label>気分は？</label>
+        <select name="mood">
+          <option value="relax">リラックスしたい</option>
+          <option value="exciting">刺激がほしい</option>
+          <option value="nature">自然に触れたい</option>
+        </select>
+        <button type="button" class="next">次へ</button>
+      </div>
+
+      <!-- ステップ2 -->
+      <div class="step">
+        <label>旅の日数は？</label>
+        
+        <label>
+          <input type="radio" name="days" value="1" checked> 日帰り
+        </label>
+        <label>
+          <input type="radio" name="days" value="2"> 1泊2日
+        </label>
+
+        <button type="button" class="prev">戻る</button>
+        <button type="button" class="next">次へ</button>
+      </div>
+
+      <!-- ステップ3 -->
+      <div class="step">
+        <label>エリアの希望は？</label>
+        <input type="text" name="area" placeholder="例：国分寺、関西など" />
+        <button type="button" class="prev">戻る</button>
+        <button type="button" class="next">次へ</button>
+      </div>
+
+      <!-- ステップ4-->
+      <div class="step">
+      <label for="departureTime">出発時間：</label>
+      <input type="time" id="departureTime" name="departureTime" required />
+      <button type="button" class="prev">戻る</button>
+      <button type="submit" formaction="result.html" formmethod="get">診断する</button>
+      </div>
+    </form>
+
+    <div id="result" style="margin-top: 20px; font-weight: bold;"></div>
+  </section>
+
+  <script src="form.js"></script>
+</body>
+</html>

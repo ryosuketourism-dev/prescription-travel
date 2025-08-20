@@ -1,0 +1,111 @@
+[
+  {
+    "name": "殿ヶ谷戸庭園",
+    "area": "国分寺",
+    "budget": 150,
+    "openHours": "9:00〜17:00",
+    "category": "自然",
+    "image": "images/tonogayato.jpg",
+    "url": "https://www.tokyo-park.or.jp/park/tonogayato/index.html",
+    "duration": 60,
+    "lat": 35.698684,
+    "lng": 139.481982
+  },
+
+  {
+    "name": "武蔵国分寺跡",
+    "area": "国分寺",
+    "budget": 0,
+    "openHours": "常時営業",
+    "category": "歴史",
+    "image": "images/kondou1.jpg",
+    "url": "https://www.city.kokubunji.tokyo.jp/shisetsu/kouen/1005196/1004222.html",
+    "duration": 60,
+    "lat": 35.692167,
+    "lng": 139.471736
+  },
+  {
+    "name": "お鷹の道・真姿の池湧水群",
+    "area": "国分寺",
+    "budget": 0,
+    "openHours": "常時営業",
+    "category": "自然",
+    "image": "images/oheso.jpg",
+    "url": "https://www.city.kokubunji.tokyo.jp/shisetsu/kouen/1005195/1004229.html",
+    "duration": 45,
+    "lat": 35.694062,
+    "lng": 139.473702
+  },
+  {
+    "name": "国分寺マルイ",
+    "area": "国分寺",
+    "budget": 3000,
+    "openHours": "10:00〜20:30",
+    "category": "食・ショッピング",
+    "image": "images/store062_01_sp.jpg",
+    "url": "https://www.0101.co.jp/062/",
+    "duration": 90,
+    "lat": 35.699769,
+    "lng": 139.480198
+  },
+  {
+    "name": "都立武蔵国分寺公園",
+    "area": "国分寺",
+    "budget": 0,
+    "openHours": "常時営業",
+    "category": "自然",
+    "image": "images/p003a.jpg",
+    "url": "https://www.city.kokubunji.tokyo.jp/shisetsu/kouen/1005195/1004208.html",
+    "duration": 60,
+    "lat": 35.696637,
+    "lng": 139.472154
+  },
+  {
+    "name": "本多八幡神社",
+    "area": "国分寺",
+    "budget": 0,
+    "openHours": "常時営業",
+    "category": "歴史",
+    "image": "images/70_hondahachiman.jpg-e1741662168925-786x500.jpeg",
+    "url": "https://kokubunji-citypro.jp/article/934/",
+    "duration": 30,
+    "lat": 35.707209,
+    "lng": 139.481177
+  },
+  {
+    "name": "カフェスロー",
+    "area": "国分寺",
+    "budget": 2000,
+    "openHoues": "11:00〜17:00",
+    "category": "ランチ",
+    "image": "images/IMG_7677-1-scaled.jpg",
+    "url": "https://cafeslow.com",
+    "duration": 60,
+    "lat": 35.696620,
+    "lng": 139.481486
+  },
+  {
+    "name": "JR東日本ホテルメッツ 国分寺",
+    "area": "国分寺",
+    "budget": 10000,
+    "openHours": "-",
+    "category": "宿泊",
+    "image": "images/img_main_s.jpg",
+    "url": "https://www.hotelmets.jp/kokubunji/",
+    "duration": 480,
+    "lat": 35.699786,
+    "lng": 139.480345
+ },
+ {
+    "name": "国分寺駅",
+    "area": "国分寺",
+    "budget": 0,
+    "openHours": " ",
+    "category": "駅",
+    "image": " ",
+    "url": " ",
+    "duration": 0,
+    "lat": 35.70016,
+    "lng": 139.479841
+}
+]
