@@ -1,45 +1,156 @@
+<!-- HTML文書であることを宣言 -->
 <!DOCTYPE html>
+
+<!-- 日本語のHTMLとして設定 -->
 <html lang="ja">
+
 <head>
-  <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c&display=swap" rel="stylesheet">
+  <!-- 文字エンコード方式（日本語などの文字化け防止） -->
   <meta charset="UTF-8" />
+
+  <!-- モバイル対応：デバイスの幅に応じてスケーリング -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- ブラウザのタブに表示されるタイトル -->
   <title>旅の処方箋</title>
+
+  <!-- Google Fonts（丸ゴシック風の優しいフォント） -->
+  <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c&display=swap" rel="stylesheet">
+
+  <!-- PWA対応：アイコンやテーマカラーの設定 -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#00c2cb">
+
+  <!-- 外部CSS（スタイル定義） -->
   <link rel="stylesheet" href="index.css" />
+
+  <!-- 外部JavaScript（アニメーション・動的処理など） -->
+  <script src="index.js" defer></script>
 </head>
+
 <body>
 
-  <!-- トップビジュアル -->
+  <!-- ======= トップビジュアル（ヒーローセクション） ======= -->
   <header class="hero-bg hero-layout">
+    
+    <!-- オーバーレイ：タイトルを目立たせる半透明レイヤー -->
     <div class="overlay">
       <h1>旅の処方箋</h1>
       <p>Travel prescription</p>
     </div>
   </header>
 
-  <section class="hero-layout">
-    <h1>旅の処方箋とは？</h1>
-    <p>簡単な質問に答えるだけで、あなたに最適な旅行プランを無料で提供します</p>
-    
-    <div class="steps">
-      <div class="step">
-        <img src="img/step1.svg" alt="診断ステップ1">
-        <p><strong>旅タイプを診断</strong><br>気分に合わせて行き先やスタイルを診断</p>
-      </div>
-      <div class="step">
-        <img src="img/step2.svg" alt="診断ステップ2">
-        <p><strong>プランを受け取る</strong><br>スポット・所要時間・移動がまとまった旅プラン</p>
-      </div>
-      <div class="step">
-        <img src="img/step3.svg" alt="診断ステップ3">
-        <p><strong>気に入れば予約</strong><br>気に入ったらそのまま旅行予約へGO！</p>
-      </div>
-    </div>
+  <!-- ======= メインコンテンツ開始 ======= -->
+  <main>
 
-    <a href="form.html" class="start-button">診断する</a>
-    <p class="note">所要時間はたった1分！スマホだけで完結します✔️</p>
-  </section>
+    <!-- ■ サービス紹介セクション -->
+    <section class="hero-layout">
+      <h1 class="fade-in">旅の処方箋とは？</h1>
+      <p class="fade-in">
+        簡単な質問に答えるだけで、あなたに最適な旅行プランを無料で提供します！
+      </p>
 
-  <script src="index.js"></script>
+      <!-- 診断の流れを示すイメージ -->
+      <div class="flow-image-container fade-in">
+        <img src="images/d8946686752ef7efdac5afeab5522dba0998f07abbf65fef8005d4f28baae8c9 2.png" alt="診断ステップの流れ">
+      </div>
+
+      <!-- ステップ説明 -->
+      <div class="step-caption fade-in">
+        <p><strong>STEP 1：</strong> 診断フォームで数問の質問に答えるだけ！</p>
+        <p><strong>STEP 2：</strong> あなたにぴったりの旅行プランが届きます。</p>
+        <p><strong>STEP 3：</strong> 気に入ったら、そのまま予約もOK！</p>
+      </div>
+
+      <!-- ボタン：診断 or 自由に作る -->
+      <div class="button-group fade-in">
+        <a href="form.html" class="start-button fade-in">診断から作る</a>
+        <a href="result.html?mode=free" class="start-button alt fade-in">自由に作る</a>
+      </div>
+
+      <!-- 所要時間など補足 -->
+      <p class="note fade-in">所要時間はたった1分！スマホだけで完結します✔️</p>
+    </section>
+
+    <!-- ■ サンプルプラン紹介 -->
+    <section class="sample-plans fade-in">
+      <h2>診断でこんなプランが届きます！</h2>
+
+      <!-- プラン例1 -->
+      <div class="plan-card">
+        <h3>🧘‍♀️ 静かな自然に癒されたいあなたに</h3>
+        <p>📍 長野・上高地<br>🚶‍♀️ ハイキング / 温泉 / カフェめぐり</p>
+      </div>
+
+      <!-- プラン例2 -->
+      <div class="plan-card">
+        <h3>🎨 アートや歴史に触れたいあなたに</h3>
+        <p>📍 金沢<br>🏯 美術館巡り / 城下町散策 / 加賀料理</p>
+      </div>
+
+      <!-- プラン例3 -->
+      <div class="plan-card">
+        <h3>⛱ ゆっくり海を満喫したいあなたに</h3>
+        <p>📍 沖縄・石垣島<br>🌺 シュノーケリング / 南国カフェ / 星空観賞</p>
+      </div>
+    </section>
+
+    <!-- ■ ユーザーの声（クチコミ） -->
+    <section class="testimonials fade-in">
+      <h2>ご利用いただいた方の声</h2>
+      <div class="testimonial">
+        <p>「初めての一人旅でも安心して決められました！」</p>
+        <span>— 20代・女性（学生）</span>
+      </div>
+      <div class="testimonial">
+        <p>「親子旅行で使ってみましたが大満足でした！」</p>
+        <span>— 40代・男性（会社員）</span>
+      </div>
+    </section>
+
+    <!-- ■ FAQ（よくある質問） -->
+    <section class="faq">
+      <h2>よくある質問</h2>
+      <div class="faq-content">
+        <div class="faq-item">
+          <strong>Q. 診断は無料ですか？</strong>
+          <p>A. はい、すべて無料でご利用いただけます！</p>
+        </div>
+        <div class="faq-item">
+          <strong>Q. 個人情報は保存されますか？</strong>
+          <p>A. 保存されません。安心してご利用ください。</p>
+        </div>
+        <div class="faq-item">
+          <strong>Q. プランだけもらってもいいですか？</strong>
+          <p>A. もちろんOKです！気に入ればそのまま予約もできます。</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+  <!-- ======= メインコンテンツ終了 ======= -->
+
+  <!-- ======= フッター ======= -->
+  <footer class="site-footer fade-in">
+    <p>お問い合わせ：<a href="mailto:info@example.com">info@example.com</a></p>
+    <p>© 2025 旅の処方箋</p>
+    <p><a href="#">利用規約</a> | <a href="#">プライバシーポリシー</a></p>
+  </footer>
+
+  <!-- ======= サービスワーカー登録：PWA用 ======= -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('service-worker.js')
+          .then(reg => {
+            console.log('✅ Service Worker registered!', reg);
+          })
+          .catch(err => {
+            console.error('💥 Service Worker registration failed:', err);
+          });
+      });
+    }
+  </script>
+
 </body>
 </html>

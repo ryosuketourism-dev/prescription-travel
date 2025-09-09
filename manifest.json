@@ -1,0 +1,20 @@
+{
+  "name": "旅の処方箋",
+  "short_name": "旅の処方箋",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#f4f9fb",
+  "theme_color": "#00c2cb",
+  "icons": [
+    {
+      "src": "icons/cf4623b6641e96a7b4b60dfc673d6948da0c61262d5a146cc5b3aafe9c6e8358.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/cf4623b6641e96a7b4b60dfc673d6948da0c61262d5a146cc5b3aafe9c6e8358.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

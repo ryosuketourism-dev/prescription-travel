@@ -1,111 +1,140 @@
 [
   {
-    "name": "殿ヶ谷戸庭園",
-    "area": "国分寺",
-    "budget": 150,
-    "openHours": "9:00〜17:00",
-    "category": "自然",
-    "image": "images/tonogayato.jpg",
-    "url": "https://www.tokyo-park.or.jp/park/tonogayato/index.html",
-    "duration": 60,
-    "lat": 35.698684,
-    "lng": 139.481982
-  },
-
-  {
-    "name": "武蔵国分寺跡",
-    "area": "国分寺",
+    "name": "鎌倉駅",
+    "area": "鎌倉",
     "budget": 0,
-    "openHours": "常時営業",
-    "category": "歴史",
-    "image": "images/kondou1.jpg",
-    "url": "https://www.city.kokubunji.tokyo.jp/shisetsu/kouen/1005196/1004222.html",
-    "duration": 60,
-    "lat": 35.692167,
-    "lng": 139.471736
-  },
-  {
-    "name": "お鷹の道・真姿の池湧水群",
-    "area": "国分寺",
-    "budget": 0,
-    "openHours": "常時営業",
-    "category": "自然",
-    "image": "images/oheso.jpg",
-    "url": "https://www.city.kokubunji.tokyo.jp/shisetsu/kouen/1005195/1004229.html",
-    "duration": 45,
-    "lat": 35.694062,
-    "lng": 139.473702
-  },
-  {
-    "name": "国分寺マルイ",
-    "area": "国分寺",
-    "budget": 3000,
-    "openHours": "10:00〜20:30",
-    "category": "食・ショッピング",
-    "image": "images/store062_01_sp.jpg",
-    "url": "https://www.0101.co.jp/062/",
-    "duration": 90,
-    "lat": 35.699769,
-    "lng": 139.480198
-  },
-  {
-    "name": "都立武蔵国分寺公園",
-    "area": "国分寺",
-    "budget": 0,
-    "openHours": "常時営業",
-    "category": "自然",
-    "image": "images/p003a.jpg",
-    "url": "https://www.city.kokubunji.tokyo.jp/shisetsu/kouen/1005195/1004208.html",
-    "duration": 60,
-    "lat": 35.696637,
-    "lng": 139.472154
-  },
-  {
-    "name": "本多八幡神社",
-    "area": "国分寺",
-    "budget": 0,
-    "openHours": "常時営業",
-    "category": "歴史",
-    "image": "images/70_hondahachiman.jpg-e1741662168925-786x500.jpeg",
-    "url": "https://kokubunji-citypro.jp/article/934/",
-    "duration": 30,
-    "lat": 35.707209,
-    "lng": 139.481177
-  },
-  {
-    "name": "カフェスロー",
-    "area": "国分寺",
-    "budget": 2000,
-    "openHoues": "11:00〜17:00",
-    "category": "ランチ",
-    "image": "images/IMG_7677-1-scaled.jpg",
-    "url": "https://cafeslow.com",
-    "duration": 60,
-    "lat": 35.696620,
-    "lng": 139.481486
-  },
-  {
-    "name": "JR東日本ホテルメッツ 国分寺",
-    "area": "国分寺",
-    "budget": 10000,
-    "openHours": "-",
-    "category": "宿泊",
-    "image": "images/img_main_s.jpg",
-    "url": "https://www.hotelmets.jp/kokubunji/",
-    "duration": 480,
-    "lat": 35.699786,
-    "lng": 139.480345
- },
- {
-    "name": "国分寺駅",
-    "area": "国分寺",
-    "budget": 0,
-    "openHours": " ",
+    "openHours": "不明",
     "category": "駅",
-    "image": " ",
-    "url": " ",
+    "image": "0",
+    "url": "0",
     "duration": 0,
-    "lat": 35.70016,
-    "lng": 139.479841
+    "lat": 35.319027,
+    "lng": 139.550403
+  },
+  {
+    "name": "ホテルメトロポリタン鎌倉",
+    "area": "鎌倉",
+    "budget": 10000,
+    "openHours": "常時営業",
+    "category": "宿泊",
+    "image": "images/facility_sp.jpg",
+    "url": "https://kamakura.metropolitan.jp",
+    "duration": 360,
+    "lat": 35.319069,
+    "lng": 139.552594
+  },
+  {
+  "name": "鎌倉大仏殿高徳院",
+  "area": "鎌倉",
+  "budget": 200,
+  "openHours": "8:00〜17:30",
+  "category": "観光",
+  "image": "images/ogp.jpg",
+  "url": "https://www.kotoku-in.jp/",
+  "duration": 30,
+  "lat": 35.3168145,
+  "lng": 139.53574419999998,
+  "tags": ["luxury", "reset", "peace"],
+  "description": "日本最古の大仏である鎌倉大仏を見ることができます。静かな雰囲気の中で、日本の歴史と文化を感じることができます。",
+  "scoreByTag": {
+    "luxury": 4,
+    "reset": 3,
+    "peace": 5
+  }
+},
+{
+  "name": "鶴岡八幡宮",
+  "area": "鎌倉",
+  "budget": 0,
+  "openHours": "6:00〜20:30",
+  "category": "観光",
+  "image": "images/index-img2.png",
+  "url": "https://www.hachimangu.or.jp/",
+  "duration": 60,
+  "lat": 35.325985599999996,
+  "lng": 139.5563462,
+  "tags": ["power", "wild", "spark"],
+  "description": "歴史と自然が融合する鎌倉の象徴、鶴岡八幡宮。四季折々の風情を感じつつ、心安らぐひとときをお過ごしください。",
+  "scoreByTag": {
+    "power": 5,
+    "wild": 3,
+    "spark": 4
+  }
+},
+{
+  "name": "報国寺",
+  "area": "鎌倉",
+  "budget": 300,
+  "openHours": "9:00〜17:00",
+  "category": "観光",
+  "image": "images/about-history.jpg",
+  "url": "http://www.houkokuji.or.jp/",
+  "duration": 60,
+  "lat": 35.3199921,
+  "lng": 139.5692379,
+  "tags": ["slowlife", "healing", "peace"],
+  "description": "鎌倉の自然に囲まれ、四季折々の風情を感じられる報国寺。歴史と自然の両方を楽しむことができます。",
+  "scoreByTag": {
+    "slowlife": 5,
+    "healing": 4,
+    "peace": 5
+  }
+},
+{
+  "name": "円覚寺",
+  "area": "鎌倉",
+  "budget": 300,
+  "openHours": "8:00〜17:00",
+  "category": "観光",
+  "image": "images/mv_01.jpg",
+  "url": "http://www.engakuji.or.jp/",
+  "duration": 60,
+  "lat": 35.3377255,
+  "lng": 139.5475251,
+  "tags": ["slowlife", "healing", "peace"],
+  "description": "鎌倉の静寂な雰囲気を味わえる歴史的な名刹。四季折々の風情ある庭園や、見事な仏像が魅力です。",
+  "scoreByTag": {
+    "slowlife": 4,
+    "healing": 4,
+    "peace": 5
+  }
+},
+{
+  "name": "源頼朝像",
+  "area": "鎌倉",
+  "budget": 0,
+  "openHours": "24時間",
+  "category": "観光",
+  "image": "images/genji1s.jpg",
+  "url": "https://www.city.kamakura.kanagawa.jp/koen/p_genjiyama.html",
+  "duration": 30,
+  "lat": 35.3257026,
+  "lng": 139.54503,
+  "tags": ["power", "ego", "spark"],
+  "description": "源頼朝の勇猛さと威厳を感じることができる記念碑的な銅像。鎌倉の象徴とも言えるスポットです。",
+  "scoreByTag": {
+    "power": 4,
+    "ego": 5,
+    "spark": 3
+  }
+},
+{
+  "name": "建長寺",
+  "area": "鎌倉",
+  "budget": 300,
+  "openHours": "8:30〜17:00",
+  "category": "観光",
+  "image": "images/8-1.jpg",
+  "url": "http://kenchoji.com/",
+  "duration": 60,
+  "lat": 35.331454099999995,
+  "lng": 139.5549354,
+  "tags": ["slowlife", "healing", "peace"],
+  "description": "歴史と自然が調和した、鎌倉の静寂な名刹。心を落ち着ける庭園と美しい建築が訪れる人々を魅了します。",
+  "scoreByTag": {
+    "slowlife": 4,
+    "healing": 5,
+    "peace": 4
+  }
 }
 ]

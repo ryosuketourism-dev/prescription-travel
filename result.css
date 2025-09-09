@@ -1,105 +1,439 @@
+/* ============================== */
+/* === 基本レイアウト設定 === */
+/* ============================== */
+
 body {
   font-family: sans-serif;
-  background-color: #f4f9fb;
+  background-color: #ffffff;
   margin: 0;
-  padding: 2rem 0;
-  display: flex;
-  justify-content: center;
-  align-items: flex-start;
   min-height: 100vh;
   box-sizing: border-box;
 }
 
-.result-container {
-  text-align: left;
-  background-color: #fff;
-  padding: 2rem 3rem;
-  border-radius: 10px;
-  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #fffdf6;
+  padding: 0.1rem 2rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
   width: 100%;
-  max-width: 600px;
+  position: sticky;
+  top: 0;
+  z-index: 999;
+  box-sizing: border-box;
 }
 
-.result-box {
+/* 左：ロゴ */
+.header-left {
+  flex-basis: 250px;         /* ← ロゴ用に十分な横幅を確保！ */
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+}
+
+/* 右：ナビ＋ボタンをまとめて右寄せ */
+.header-group {
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+/* ナビゲーション */
+.header-nav {
+  display: flex;
+}
+
+.header-nav ul {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: 2.5rem;
+}
+
+.header-nav a {
+  text-decoration: none;
+  color: #444;
+  font-weight: 500;
   font-size: 1rem;
-  margin-top: 1.5rem;
+  transition: color 0.3s ease;
+}
+
+.header-nav a:hover {
+  color: #f78d1e;
+}
+
+/* 診断スタートボタン */
+.header-right {
+  margin-left: 2rem;   /* ナビとボタンの間隔 */
+  flex-shrink: 0;
+}
+
+.cta-button {
+  background-color: #f78d1e;
+  color: #fff;
+  padding: 0.7rem 1.4rem;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 0.95rem;
+  transition: background-color 0.3s ease;
+}
+
+.cta-button:hover {
+  background-color: #ffab4d;
+}
+
+/* ロゴ画像 */
+.site-logo {
+  height: 120px;  /* ← ロゴの高さだけ変えればOK！ */
+  width: auto;
+}
+
+.cta-button {
+  background-color: #f78d1e;
+  color: #fff;
+  padding: 0.7rem 1.4rem;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 0.95rem;
+  transition: background-color 0.3s ease;
+}
+
+.cta-button:hover {
+  background-color: #ffab4d;
+}
+
+.header-right {
+  flex-shrink: 0;
+}
+
+.cta-button {
+  background-color: #f78d1e;
+  color: #fff;
+  padding: 0.7rem 1.4rem;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 0.95rem;
+  transition: background-color 0.3s ease;
+}
+
+.cta-button:hover {
+  background-color: #ffab4d;
+}
+
+.main-container {
+  margin: 0 auto;
+  text-align: left;
+  background-color: #ffffff;
+  padding: 2rem 3rem;
+  max-width: 1000px;
+  min-height: 100vh;
+}
+
+/* 以下はすべて既存CSSそのまま続けてOK */
+
+.result-box {
+  background-color: #ffffff;
+  display: flex;
+  justify-content: center; /* 横方向中央 */
+  align-items: flex-start; /* 上寄せ */
+  font-size: 1rem; /* 標準サイズ */
+  margin-top: 1.5rem; /* 上マージン */
+}
+
+.result-container {
+  text-align: center; /* テキスト左寄せ */
+  background-color: #ffffff; /* 白背景 */
+  padding: 2rem 3rem; /* 内側余白 */
+  max-width: none; /* ← 固定幅を解除 */
+  width: 70%;     /* ← これで画面幅いっぱい */
+  min-height: 100vh;
+  box-sizing: border-box;
 }
 
 .back-btn {
-  display: inline-block;
-  margin-top: 2rem;
-  padding: 0.5rem 1rem;
-  background-color: #00c2cb;
-  color: #fff;
-  text-decoration: none;
-  border-radius: 5px;
-  margin-right: 1rem;
+  display: inline-block; /* インラインブロック表示 */
+  margin-top: 2rem; /* 上マージン */
+  padding: 0.5rem 1rem; /* 内側余白 */
+  background-color: #00c2cb; /* ボタン色 */
+  color: #fff; /* テキスト白 */
+  text-decoration: none; /* 下線なし */
+  border-radius: 5px; /* 角丸 */
+  margin-right: 1rem; /* ボタン同士の間隔 */
 }
 
+/* ============================== */
+/* === スポットカード関連 === */
+/* ============================== */
 .spot-card {
-  margin: 2rem 0;
-  border-left: 4px solid #00c2cb;
-  padding-left: 1rem;
+  background-color: rgb(255, 255, 255);
+  margin: 2rem 0; /* 上下マージン */
+  padding-left: 1rem; /* 左余白 */
+  width: auto; /* 幅 */
+  max-width: 1600px; /* 最大幅 */
+  margin-left: auto; /* 中央寄せ */
+  margin-right: auto; /* 中央寄せ */
+  border-radius: 12px;
+  border: 1px solid black;
+  overflow: hidden;
+  
 }
 
-.spot-card.hotel {
-  border-left-color: #FFD700;
+.spot-card-inner {
+  background-color: #ffffff;
+  width: 100%;
+  max-width: 700px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: row;
+  align-items: stretch; /* ← 高さ揃える */
+  min-height: 200px;    /* ← カードの最低高さ（必要に応じて増減） */
+}
+
+.spot-time-column {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  min-width: 90px;
+  padding-right: 10px;
+  box-sizing: border-box;
+  border-right: 16px solid #00c2cb;
+}
+
+.spot-time-column div {
+  margin-bottom: 4px;
+}
+
+.arrival-time {
+  margin-bottom: auto; /* ← 上に寄せる */
+  font-size: 1rem;
+  color: #000;
+}
+.leave-time {
+  margin-top: auto; /* ← 下に寄せる */
+  font-size: 1rem;
+  color: #000;
+}
+
+.spot-info-container {
+  display: flex;
+  flex-direction: column; /* ← 横並びにする */
+  flex-grow: 1;
+  width: 100%;
+}
+
+.spot-main-content {
+  background-color: #ffffff;
+  flex: 1; /* ← 残りのスペースを等分に使う */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: left;
+  padding: 1rem;
+  box-sizing: border-box;
 }
 
 .spot-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 0.5rem;
-  flex-direction: column;
-  align-items: flex-start;
+  margin-bottom: 8px;
 }
 
-.spot-time {
-  font-size: 1.1rem;
-  margin-bottom: 0.2rem;
+.spot-content-wrapper {
+  background-color: #ffffff;
+  flex: 1; /* ← 赤と同じ比率で横幅使う */
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* ← 中央寄せ */
+  align-items: center;
+  text-align: center;
+  padding: 1rem;
+  box-sizing: border-box;
+}
+
+
+
+.duration-input {
+  margin-left: 5px;
+}
+
+
+/* --- 特別なカテゴリ用の色分け --- */
+.spot-card.hotel {
+  border-left-color: #FFD700; /* ホテル：金色 */
+}
+.spot-card.lunch {
+  border-left-color: #ff69b4; /* ランチ：ピンク */
+}
+.spot-card.dinner {
+  border-left-color: #ff8c00; /* ディナー：オレンジ */
+}
+
+/* --- スポット情報の構造 --- */
+.spot-header {
+  display: flex; /* フレックス配置 */
+  justify-content: space-between; /* 間隔調整 */
+  align-items: center; /* 垂直中央 */
+  flex-direction: column; /* レスポンシブで縦並び */
+  align-items: flex-start; /* 左揃え */
+  margin-bottom: 0.5rem; /* 下余白 */
 }
 
 .spot-name {
-  font-size: 1.1rem;
-  text-align: center;
-  align-self: center;
-  color: #000;
+  font-size: 1.1rem; /* サイズ */
+  text-align: center; /* 中央寄せ */
+  align-self: center; /* 中央配置 */
+  color: #000; /* 黒文字 */
 }
 
 .spot-image {
-  width: 100%;
+  width: 100%; /* 幅いっぱい */
   max-width: 100%;
-  border-radius: 8px;
-  margin: 0.5rem 0;
+  border-radius: 8px; /* 角丸 */
+  margin: 0.5rem 0; /* 上下マージン */
 }
 
 .spot-info {
-  line-height: 1.6;
+  display: flex;
+  gap: 1rem;
+  line-height: 1.6; /* 行間 */
 }
 
-.move-card {
-  margin: 2rem 0;
-  text-align: center;
-  color: #007b84;
-  font-weight: bold;
+/* インフォメーションマークの基本スタイル */
+.dli-information-circle {
+  display: inline-block;
+  vertical-align: middle;
+  color: #333;
+  line-height: 1;
   position: relative;
+  width: 1em;
+  height: 1em;
+  border: 0.1em solid currentColor;
+  border-radius: 50%;
+  box-sizing: content-box;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.dli-information-circle:hover {
+  background-color: rgba(0, 0, 0, 0.05);
+}
+
+.dli-information-circle > span {
+  width: 0.15em;
+  height: 0.6em;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  margin: auto;
+}
+
+.dli-information-circle > span::before,
+.dli-information-circle > span::after {
+  content: '';
+  display: block;
+  width: inherit;
+  background: currentColor;
+}
+
+.dli-information-circle > span::before {
+  margin-bottom: 0.1em;
+  height: 0.15em;
+  border-radius: 50%;
+}
+
+.dli-information-circle > span::after {
+  height: 0.35em;
+  border-radius: 0.025em;
+}
+
+/* 詳細ボックスの初期状態（非表示） */
+.spot-details {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease, opacity 0.3s ease;
+  font-size: 0.9rem;
+  color: #444;
+  padding: 0 0.5rem;
+}
+
+/* インフォボタンが押されたときに詳細を表示 */
+.spot-details.open {
+  max-height: 300px; /* 中身に合わせて調整してね */
+  opacity: 1;
+  margin-top: 0.5rem;
+}
+
+/* アニメーション強化（開閉をふわっと） */
+.spot-details.open {
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 並び替えモードのときにプルプル震えるアニメ */
+@keyframes shake {
+  0% { transform: rotate(0deg); }
+  25% { transform: rotate(1deg); }
+  50% { transform: rotate(0deg); }
+  75% { transform: rotate(-1deg); }
+  100% { transform: rotate(0deg); }
+}
+
+.spot-card.shaking {
+  animation: shake 0.3s infinite;
+  cursor: grab;
+}
+
+.sortable-mode .spot-card-inner {
+  border: 2px dashed #888;
+}
+
+/* ============================== */
+/* === 移動区間カード関連 === */
+/* ============================== */
+.move-card {
+  margin: 2rem 0; /* 上下余白 */
+  text-align: center; /* テキスト中央 */
+  color: #007b84; /* 青緑文字 */
+  font-weight: bold; /* 太字 */
+  position: relative; /* 疑似要素位置調整用 */
 }
 
 .move-card::before,
 .move-card::after {
-  content: "";
+  content: ""; /* 線表示 */
   display: block;
   height: 1px;
-  background-color: #ccc;
-  margin: 1rem 0;
+  background-color: #ccc; /* 線色 */
+  margin: 1rem 0; /* 上下マージン */
 }
 
 .move-inline {
-  display: inline-flex;
+  display: inline-flex; /* インラインフレックス */
   justify-content: center;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.5rem; /* 要素間余白 */
 }
 
 .move-text {
@@ -107,6 +441,9 @@ body {
   font-size: 1rem;
 }
 
+/* ============================== */
+/* === Googleマップ連携ボタン === */
+/* ============================== */
 .map-btn {
   background-color: #00c2cb;
   color: white;
@@ -118,67 +455,232 @@ body {
 }
 
 .map-btn:hover {
-  background-color: #009aa3;
+  background-color: #009aa3; /* ホバー時色変化 */
 }
 
+/* ============================== */
+/* === 合計予算表示エリア === */
+/* ============================== */
 .total-budget {
   margin-top: 2rem;
   text-align: center;
   font-size: 1.2rem;
   font-weight: bold;
-  color: #FFD700;
-  border-top: 1px solid #FFD700;
+  color: #FFD700; /* 金色 */
+  border-top: 1px solid #FFD700; /* 境界線 */
   padding-top: 1rem;
 }
 
-@media (prefers-color-scheme: dark) {
-  body {
-    background-color: #121212;
-    color: #f0f0f0;
-  }
+/* ============================== */
+/* === 候補スポット一覧セクション === */
+/* ============================== */
+.candidate-section {
+  display: none; /* 初期は非表示 */
+  margin-top: 30px;
+}
 
+/* ============================== */
+/* === プラン全体のラッパー === */
+/* ============================== */
+#plan-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ============================== */
+/* === 候補スポットモーダル（中央配置） === */
+/* ============================== */
+.candidate-modal {
+  position: fixed; /* 全画面表示 */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.3); /* 半透明背景 */
+  backdrop-filter: blur(6px); /* 背景ぼかし */
+  -webkit-backdrop-filter: blur(6px); /* Safari用 */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999; /* 最前面 */
+}
+
+.modal-inner {
+
+  background-color: #fff;
+  padding: 2rem;
+  border-radius: 10px;
+  max-width: 600px;
+  max-height: 80vh;
+  overflow-y: auto;
+  box-shadow: 0 0 20px rgba(0,0,0,0.2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: fadeInUp 0.4s ease-out; /* アニメ */
+}
+
+.modal-inner h3 {
+  margin-bottom: 1rem;
+  color: #333;
+}
+
+/* ============================== */
+/* === 候補スポットカード === */
+/* ============================== */
+.candidate-card {
+  cursor: pointer;
+  margin-bottom: 1rem;
+  width: 100%;
+  max-width: 500px;
+  text-align: center;
+  border: 1px solid #ddd;
+  padding: 0.5rem;
+  border-radius: 8px;
+  transition: transform 0.2s;
+  background-color: #fff;
+}
+
+.candidate-card:hover {
+  transform: scale(1.02);
+}
+
+.candidate-card .spot-name {
+  color: #000;
+  font-weight: bold;
+  font-size: 1.1rem;
+  margin-top: 0.5rem;
+}
+
+.spot-description {
+  font-size: 0.9rem;
+  margin-top: 0.3rem;
+  color: #555;
+  text-align: center;
+}
+
+.spot-meta {
+  font-size: 0.8rem;
+  margin-top: 0.5rem;
+  color: #777;
+  text-align: center;
+  line-height: 1.4;
+}
+
+/* ============================== */
+/* === モーダル内のボタン === */
+/* ============================== */
+.modal-inner button {
+  margin-top: 1rem;
+  padding: 0.5rem 1.2rem;
+  font-size: 1rem;
+  background-color: #00c2cb;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+/* ============================== */
+/* === アニメーション定義 === */
+/* ============================== */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* ============================== */
+/* === レスポンシブ対応（スマホ） === */
+/* ============================== */
+@media screen and (max-width: 767px) {
   .result-container {
-    background-color: #1e1e1e;
-    box-shadow: 0 5px 20px rgba(255, 255, 255, 0.05);
+    padding: 1.5rem 1rem;
+    border-radius: 0;
+    box-shadow: none;
   }
 
-  .back-btn {
-    background-color: #00c2cb;
-    color: #fff;
+  .spot-card {
+    padding-left: 0.5rem;
+    margin: 1.5rem 0;
   }
 
-  .move-card {
-    color: #80e1e7;
-  }
-
-  .move-card::before,
-  .move-card::after {
-    background-color: #333;
-  }
-
-  a {
-    color: #4dd0e1;
+  .spot-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
   }
 
   .spot-name {
-    color: #fff;
+    font-size: 1rem;
+    text-align: left;
   }
 
-  .total-budget {
-    color: #FFD700;
-    border-top: 1px solid #FFD700;
+  .spot-image {
+    width: 100%;
+    max-width: 300px;
+    height: auto;
+    border-radius: 6px;
+  }
+
+  .spot-info {
+    font-size: 0.95rem;
+    width: 100%;
   }
 
   .map-btn {
-    background-color: #00c2cb;
-    color: white;
+    font-size: 0.85rem;
   }
 
-  .map-btn:hover {
-    background-color: #009aa3;
+  .total-budget {
+    font-size: 1rem;
   }
-
-  .sortable-ghost {
-  opacity: 0.4;
-  }  
 }
+
+/* ============================== */
+/* === レスポンシブ対応（PC） === */
+/* ============================== */
+@media screen and (min-width: 768px) {
+  .spot-card {
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-start;
+  }
+
+  .spot-image {
+    flex-shrink: 0;
+    width: 200px;
+    height: 200px;
+    object-fit: cover;
+  }
+
+  .spot-info {
+    flex: 1;
+  }
+
+  .spot-header {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .spot-name {
+    font-size: 1.2rem;
+  }
+
+  .map-btn {
+    font-size: 1rem;
+  }
+
+  .total-budget {
+    font-size: 1.2rem;
+  }
+}
+

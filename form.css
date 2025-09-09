@@ -1,129 +1,68 @@
-/* ===== 診断フォームページ（form.html）専用のCSS ===== */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap');
 
 body {
-  font-family: "Arial", sans-serif;
+  font-family: 'Noto Sans JP', sans-serif;
   margin: 0;
   padding: 0;
-  background-color: #f3f9fd;
-  color: #333;
-}
-
-.hero {
-  padding: 60px 20px;
-  background-color: #e0f4ff;
-}
-
-.hero h1 {
-  font-size: 2em;
-  margin-bottom: 10px;
-}
-
-.hero p {
-  font-size: 1em;
-  margin-bottom: 40px;
-}
-
-#start-button {
-  padding: 12px 30px;
-  font-size: 1em;
-  background-color: #00c0a9;
-  color: white;
-  border: none;
-  border-radius: 999px;
-  cursor: pointer;
-}
-
-#form-section {
-  padding: 40px;
-  background-color: white;
-  text-align: center;
-}
-
-.hidden {
-  display: none;
-}
-
-form {
-  margin-bottom: 30px;
-}
-
-form label {
-  display: block;
-  margin: 10px 0 5px;
-}
-
-form input,
-form select {
-  padding: 8px;
-  width: 200px;
-  margin-bottom: 10px;
+  background-color: #f8fafc;
+  color: #1e293b;
 }
 
 .form-hero {
-  max-width: 600px;
+  max-width: 640px;
   margin: 60px auto;
-  padding: 30px;
-  background-color: #f0f8ff;
-  border-radius: 12px;
-  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+  padding: 40px 32px;
+  background-color: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.06);
+  text-align: center;
 }
 
 .form-hero h1 {
-  font-size: 28px;
-  margin-bottom: 10px;
-  text-align: center;
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 12px;
+  color: #111827;
 }
 
 .form-hero p {
-  font-size: 16px;
-  margin-bottom: 30px;
-  text-align: center;
+  font-size: 14px;
+  margin-bottom: 32px;
+  color: #6b7280;
 }
 
 #travel-form {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 24px;
 }
 
 #travel-form label {
   font-weight: bold;
 }
 
-#travel-form input,
-#travel-form select {
-  padding: 10px;
-  border: 1px solid #ccc;
-  border-radius: 6px;
-}
-
 #travel-form button {
-  padding: 12px;
-  background-color: #00b8d4;
-  color: white;
-  font-weight: bold;
+  padding: 14px;
+  background-color: #0ea5e9;
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 16px;
   border: none;
-  border-radius: 8px;
+  border-radius: 12px;
   cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  box-shadow: 0 4px 10px rgba(14, 165, 233, 0.2);
 }
 
 #travel-form button:hover {
-  background-color: #0097a7;
-}
-
-.step {
-  display: none;
-  transition: all 0.3s ease;
-}
-
-.step.active {
-  display: block;
+  background-color: #0284c7;
+  transform: scale(1.02);
 }
 
 .step {
   opacity: 0;
-  transition: opacity 0.5s ease;
-  display: none; /* アニメーション付きならdisplay不要かも */
+  transition: opacity 0.4s ease;
+  display: none;
 }
 
 .step.active {
@@ -131,30 +70,77 @@ form select {
   display: block;
 }
 
-/* ===== ダークモード対応 ===== */
-@media (prefers-color-scheme: dark) {
-  body {
-    background-color: #121212;
-    color: #f3f3f3;
-  }
-
-  .form-hero {
-    background-color: #1e1e1e;
-    box-shadow: 0 8px 16px rgba(255, 255, 255, 0.05);
-  }
-
-  #travel-form input,
-  #travel-form select {
-    background-color: #2a2a2a;
-    color: #f3f3f3;
-    border: 1px solid #555;
-  }
-
-  #travel-form button {
-    background-color: #2196f3;
-  }
-
-  #travel-form button:hover {
-    background-color: #1976d2;
-  }
+.text-options {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 1.5rem;
 }
+
+.text-options label {
+  display: flex;
+  align-items: center;
+  background: #f9fafb;
+  border: 2px solid #e5e7eb;
+  border-radius: 16px;
+  padding: 18px;
+  font-size: 15px;
+  font-weight: 500;
+  color: #374151;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+}
+
+.text-options label:hover {
+  border-color: #38bdf8;
+  background-color: #e0f7fa;
+  color: #0369a1;
+  box-shadow: 0 4px 12px rgba(56, 189, 248, 0.25);
+  transform: scale(1.01);
+}
+
+.text-options input[type="radio"] {
+  display: none;
+}
+
+.text-options input[type="radio"]:checked + span {
+  font-weight: 700;
+  color: #0369a1;
+}
+
+.back-home {
+  display: inline-block;
+  margin-top: 32px;
+  color: #0ea5e9;
+  font-weight: 500;
+  text-decoration: none;
+  font-size: 14px;
+  transition: color 0.2s ease;
+}
+
+.back-home:hover {
+  color: #0284c7;
+  text-decoration: underline;
+}
+
+/* 追加：フェード用クラス */
+.fade-out {
+  animation: fadeOut 0.4s forwards;
+}
+
+.fade-in {
+  animation: fadeIn 0.4s forwards;
+}
+
+@keyframes fadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+/* ===== ダークモード対応 ===== */
+

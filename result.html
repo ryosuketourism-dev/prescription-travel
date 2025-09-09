@@ -1,44 +1,140 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
+  <!-- ページの文字コードをUTF-8に指定（日本語OKに） -->
   <meta charset="UTF-8" />
+
+  <!-- レスポンシブ対応（スマホでも見やすく） -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- ブラウザのタブに表示されるページタイトル -->
   <title>診断結果</title>
+
+  <!-- 外部CSSファイル（result.css）を読み込み -->
   <link rel="stylesheet" href="result.css" />
+
+  <!-- ページ内限定の追加CSS（インラインCSS） -->
+  <style>
+    /* Google Mapの表示領域のスタイル */
+    #map {
+      width: 100%;               /* 横幅は常に100% */
+      height: 400px;             /* 高さは固定400px */
+      margin-top: 20px;          /* 上に20pxの余白 */
+      border-radius: 10px;       /* 角を丸くする */
+    }
+
+    /* JSが読み込まれるまで非表示にしておくスポット一覧 */
+    #spot-list {
+      display: none;
+    }
+  </style>
+
+  <!-- ✅ flatpickrのスタイルとスクリプト -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+
 </head>
+
 <body>
-  <main class="result-container">
+
+  <header class="site-header">
+  <div class="header-left">
+    <a href="index.html">
+      <img src="images/0082FAF1-4AD9-4EB6-9F17-3E1BA6292BCC.png" alt="旅の処方箋ロゴ" class="site-logo" />
+    </a>
+  </div>
+
+  <!-- 🟡 ナビとボタンを右側にまとめる -->
+  <div class="header-group">
+    <nav class="header-nav">
+      <ul>
+        <li><a href="index.html">ホーム</a></li>
+        <li><a href="#about">サービス内容</a></li>
+        <li><a href="#faq">よくある質問</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-right">
+      <a href="form.html" class="cta-button">診断スタート</a>
+    </div>
+  </div>
+</header>
+
+  <!-- メインコンテンツ全体を囲む（タイポあり→ "result-containe"） -->
+  <main class="main-container">
+    <!-- メインタイトル -->
     <h1>あなたへの旅行処方箋</h1>
 
-    <!-- 🕒 時間表示オンオフ切り替え -->
+    <!-- ⏱ 時間の表示・非表示を切り替えるチェックボックス -->
     <label style="display: block; margin: 10px 0;">
       <input type="checkbox" id="toggle-time" checked>
       🕒 時間を表示する
     </label>
 
+    <!-- 🔽 診断結果のプラン一覧を表示する箱（JSで生成） -->
     <div id="result-box" class="result-box">
       診断結果を読み込み中...
     </div>
 
-    <!-- 📸 スクショボタン -->
+    <!-- 🗺️ Googleマップ表示領域（上のCSSで定義済）-->
+    <div id="map"></div>
+
+    <!-- 🧩 選ばれなかった候補スポットを後から表示する枠 -->
+    <div id="unselected-spots" class="unselected-spots"></div>
+
+    <!-- ➕ スポット追加ボタン（モーダル表示用） -->
+    <button class="add-other-spot-btn back-btn">➕ 他のスポットを追加する</button>
+
+    <!-- 📸 スクリーンショット保存ボタン（html2canvasで画像保存） -->
     <button id="screenshot-btn" class="back-btn">📸 プランを画像で保存</button>
+
+    <!-- 🔙 トップページへ戻るリンク -->
     <a href="index.html" class="back-btn">トップに戻る</a>
+
+    <!-- 🧩 JS側が万一エラーを吐かないよう、空のダミーのスポットリスト -->
+    <div id="spot-list" style="display: none;"></div>
   </main>
 
-  <!-- Google Maps API -->
+  <!-- 🌙 スポット追加用のモーダル（選択肢のカードをJSで挿入） -->
+  <div class="spot-select-overlay" style="display: none;">
+    <div class="spot-select-panel">
+      <h2>追加するスポットを選んでください</h2>
+      <div class="spot-card-list">
+        <!-- JavaScriptで候補スポットのカードがここに追加される -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ✅ Google Maps APIの読み込み（非同期・コールバックでinitApp呼び出し） -->
   <script
-    src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCnbylcpU9EjwKhnUBbZUzN_EmLsvLPqHQ&libraries=places"
-    async
-    defer
+  src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCnbylcpU9EjwKhnUBbZUzN_EmLsvLPqHQ&libraries=places"
+  async
+  defer
+  onload="initApp()"
   ></script>
 
-  <!-- 📸 html2canvasライブラリ -->
+  <!-- 📸 画面を画像として保存するライブラリ（html2canvas） -->
   <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
 
-  <!-- 🧲 SortableJS -->
+  <!-- 🧲 並び替え機能に使う SortableJSライブラリ -->
   <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.js"></script>
 
-  <!-- メインJS -->
-  <script src="result.js"></script>
+  <!-- 🧠 メインの制御JS（中で自動判定して mainDiagnosis.js や mainFree.js を呼ぶ） -->
+  <script type="module" src="./js/main.js"></script>
+
+  <!-- 🎯 オーバーレイの開閉処理を行う簡易スクリプト（追加スポット選択用） -->
+  <script>
+    // 「➕他のスポットを追加する」ボタンクリックでモーダル表示
+    document.querySelector(".add-other-spot-btn").addEventListener("click", () => {
+      document.querySelector(".spot-select-overlay").style.display = "flex";
+    });
+
+    // モーダル外（背景）をクリックすると閉じる
+    document.querySelector(".spot-select-overlay").addEventListener("click", (e) => {
+      if (e.target.classList.contains("spot-select-overlay")) {
+        e.target.style.display = "none";
+      }
+    });
+  </script>
 </body>
 </html>

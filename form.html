@@ -4,58 +4,87 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>旅の診断フォーム</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="form.css" />
 </head>
 <body>
   <section class="form-hero">
     <h1>あなたの旅タイプ診断</h1>
-    <p>簡単な質問に答えるだけで、あなたに最適な旅行プランを提案します</p>
+    <p>簡単な質問に答えるだけで、あなたに最適な旅行プランを提案します！</p>
 
     <form id="travel-form">
-      <!-- ステップ1 -->
+      <!-- Q1 -->
       <div class="step active">
-        <label>気分は？</label>
-        <select name="mood">
-          <option value="relax">リラックスしたい</option>
-          <option value="exciting">刺激がほしい</option>
-          <option value="nature">自然に触れたい</option>
-        </select>
-        <button type="button" class="next">次へ</button>
+        <label>今のあなたにとって「贅沢」とは？</label>
+        <div class="text-options" data-name="luxuryType">
+          <label><input type="radio" name="luxuryType" value="slowlife" /> <span>時間に追われないこと</span></label>
+          <label><input type="radio" name="luxuryType" value="gourmet" /> <span>五感を喜ばせること</span></label>
+          <label><input type="radio" name="luxuryType" value="luxury" /> <span>非日常の演出</span></label>
+          <label><input type="radio" name="luxuryType" value="freedom" /> <span>何にも縛られない自由</span></label>
+        </div>
+        <a href="index.html" class="back-home">← トップページに戻る</a>
       </div>
 
-      <!-- ステップ2 -->
+      <!-- Q2 -->
+      <div class="step">
+        <label>あなたの中に眠る“欲望”を一言で表すと？</label>
+        <div class="text-options" data-name="desireType">
+          <label><input type="radio" name="desireType" value="reset" /> <span>全部リセットしたい</span></label>
+          <label><input type="radio" name="desireType" value="ego" /> <span>ワガママしたい</span></label>
+          <label><input type="radio" name="desireType" value="healing" /> <span>癒されたい</span></label>
+          <label><input type="radio" name="desireType" value="wild" /> <span>本能のまま動きたい</span></label>
+        </div>
+        <button type="button" class="prev">戻る</button>
+      </div>
+
+      <!-- Q3 -->
+      <div class="step">
+        <label>いま必要なのは「　」？</label>
+        <div class="text-options" data-name="moodType">
+          <label><input type="radio" name="moodType" value="power" /> <span>力強さ</span></label>
+          <label><input type="radio" name="moodType" value="peace" /> <span>静けさ</span></label>
+          <label><input type="radio" name="moodType" value="spark" /> <span>ときめき</span></label>
+          <label><input type="radio" name="moodType" value="warmth" /> <span>やさしさ</span></label>
+        </div>
+        <button type="button" class="prev">戻る</button>
+      </div>
+
+      <!-- Q4 -->
       <div class="step">
         <label>旅の日数は？</label>
-        
-        <label>
-          <input type="radio" name="days" value="1" checked> 日帰り
-        </label>
-        <label>
-          <input type="radio" name="days" value="2"> 1泊2日
-        </label>
-
+        <div class="text-options" data-name="days">
+          <label><input type="radio" name="days" value="1" /> <span>日帰り</span></label>
+          <label><input type="radio" name="days" value="2" /> <span>1泊2日</span></label>
+        </div>
         <button type="button" class="prev">戻る</button>
-        <button type="button" class="next">次へ</button>
       </div>
 
-      <!-- ステップ3 -->
+      <!-- Q5 -->
       <div class="step">
-        <label>エリアの希望は？</label>
-        <input type="text" name="area" placeholder="例：国分寺、関西など" />
+        <label>出発時間は？</label>
+        <div class="text-options" data-name="departureTime">
+          <label><input type="radio" name="departureTime" value="08:00" /> <span>朝（8:00）</span></label>
+          <label><input type="radio" name="departureTime" value="11:00" /> <span>昼（11:00）</span></label>
+          <label><input type="radio" name="departureTime" value="14:00" /> <span>午後（14:00）</span></label>
+          <label><input type="radio" name="departureTime" value="17:00" /> <span>夕方（17:00）</span></label>
+        </div>
         <button type="button" class="prev">戻る</button>
-        <button type="button" class="next">次へ</button>
+        <button type="submit">診断する</button>
       </div>
 
-      <!-- ステップ4-->
-      <div class="step">
-      <label for="departureTime">出発時間：</label>
-      <input type="time" id="departureTime" name="departureTime" required />
-      <button type="button" class="prev">戻る</button>
-      <button type="submit" formaction="result.html" formmethod="get">診断する</button>
-      </div>
+      <!-- Q6 -->
+<div class="step">
+  <label>移動手段は？</label>
+  <div class="text-options" data-name="transportMode">
+    <label><input type="radio" name="transportMode" value="walking" /> <span>徒歩</span></label>
+    <label><input type="radio" name="transportMode" value="driving" /> <span>車</span></label>
+    <label><input type="radio" name="transportMode" value="transit" /> <span>電車・バス</span></label>
+    <label><input type="radio" name="transportMode" value="bicycling" /> <span>自転車</span></label>
+  </div>
+  <button type="button" class="prev">戻る</button>
+  <button type="submit">診断する</button>
+</div>
     </form>
-
-    <div id="result" style="margin-top: 20px; font-weight: bold;"></div>
   </section>
 
   <script src="form.js"></script>

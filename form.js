@@ -1,63 +1,70 @@
 document.addEventListener("DOMContentLoaded", () => {
   const form = document.getElementById("travel-form");
+  const steps = document.querySelectorAll(".step");
+  let currentStep = 0;
 
-  if (form) {
-    const steps = document.querySelectorAll(".step");
-    let currentStep = 0;
+  function showStep(stepIndex) {
+  const current = document.querySelector(".step.active");
 
-    // 初期状態（最初だけ表示）
-    steps.forEach((step, index) => {
-      step.style.opacity = index === 0 ? "1" : "0";
-      step.style.display = index === 0 ? "block" : "none";
-    });
+  if (current) {
+    current.classList.remove("active");
+    current.classList.add("fade-out");
 
-    document.querySelectorAll(".next").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        // 現在のステップをフェードアウト
-        steps[currentStep].style.opacity = "0";
+    // フェードアウト後に非表示＆次のステップ表示
+    setTimeout(() => {
+      current.style.display = "none";
+      current.classList.remove("fade-out");
 
-        setTimeout(() => {
-          steps[currentStep].style.display = "none";
-          currentStep++;
+      const next = steps[stepIndex];
+      next.style.display = "block";
+      next.classList.add("active", "fade-in");
 
-          if (currentStep < steps.length) {
-            steps[currentStep].style.display = "block";
-
-            // 少し遅らせてからフェードイン
-            setTimeout(() => {
-              steps[currentStep].style.opacity = "1";
-            }, 10);
-          }
-        }, 500); // CSSのtransition時間と合わせる
-      });
-    });
-
-    document.querySelectorAll(".prev").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        steps[currentStep].style.opacity = "0";
-        setTimeout(() => {
-          steps[currentStep].style.display = "none";
-          currentStep--;
-          steps[currentStep].style.display = "block";
-          setTimeout(() => {
-            steps[currentStep].style.opacity = "1";
-          }, 10);
-        }, 500);
-      });
-    });
-
-    // フォーム送信（ページ遷移あり）
-    form.addEventListener("submit", (e) => {
-      e.preventDefault();
-
-      const formData = new FormData(form);
-      const mood = formData.get("mood");
-      const days = formData.get("days");
-      const area = formData.get("area");
-      const departureTime = formData.get("departureTime");
-
-      const query = new URLSearchParams({ mood, days, area, departureTime }).toString();
-      window.location.href = `result.html?${query}`;
-    });
+      // アニメーション終わったらクラス削除
+      setTimeout(() => {
+        next.classList.remove("fade-in");
+      }, 400);
+    }, 400);
+  } else {
+    // 初回表示
+    const next = steps[stepIndex];
+    next.style.display = "block";
+    next.classList.add("active");
   }
+}
+
+  showStep(currentStep);
+
+  // クリックで次へ（checked再選択でも反応）
+  const allOptions = document.querySelectorAll(".text-options input[type='radio']");
+  allOptions.forEach((option) => {
+    option.addEventListener("click", () => {
+      // 強制的に選択状態を更新
+      option.checked = true;
+      setTimeout(() => {
+        if (currentStep < steps.length - 1) {
+          currentStep++;
+          showStep(currentStep);
+        }
+      }, 100);
+    });
+  });
+
+  // 「戻る」ボタン
+  const prevButtons = document.querySelectorAll(".prev");
+  prevButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      if (currentStep > 0) {
+        currentStep--;
+        showStep(currentStep);
+      }
+    });
+  });
+
+  // フォーム送信
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const formData = new FormData(form);
+    const query = new URLSearchParams(Object.fromEntries(formData)).toString();
+    window.location.href = `result.html?${query}`;
+  });
 });
